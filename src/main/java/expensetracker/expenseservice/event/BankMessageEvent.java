@@ -14,7 +14,6 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Builder
 @Data
-
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class BankMessageEvent {
     private String userId;
