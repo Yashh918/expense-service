@@ -38,6 +38,14 @@ public class ExpenseService {
         return expenseMapper.toExpenseResponseDto(expense);
     }
 
+    public List<ExpenseResponseDTO> getAllExpenses() {
+        return expenseRepository
+                .findAll()
+                .stream()
+                .map(expenseMapper::toExpenseResponseDto)
+                .collect(Collectors.toList());
+    }
+
     public List<ExpenseResponseDTO> getExpensesByUserId(String userId) {
         return expenseRepository
                 .findAllByUserId(userId)

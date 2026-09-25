@@ -14,6 +14,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ExpenseRequestDTO {
+    private String expenseId;
     private String userId;
     private String transactionType;
     private String currency;

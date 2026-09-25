@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/expense")
+@RequestMapping("/api/v1/expenses")
 public class ExpenseController {
     private final ExpenseService expenseService;
 
@@ -30,12 +30,6 @@ public class ExpenseController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<List<ExpenseResponseDTO>> getExpensesByUserId(@PathVariable String userId){
-        List<ExpenseResponseDTO> response = expenseService.getExpensesByUserId(userId);
-        return new ResponseEntity<>(response, HttpStatus.OK);
-    }
-
     @PatchMapping("/{expenseId}")
     public ResponseEntity<ExpenseResponseDTO> updateExpense(@PathVariable String expenseId, @RequestBody ExpenseRequestDTO expenseRequestDTO){
         ExpenseResponseDTO response = expenseService.updateExpense(expenseId, expenseRequestDTO);
@@ -47,4 +41,17 @@ public class ExpenseController {
         expenseService.deleteExpense(expenseId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<ExpenseResponseDTO>> getExpensesByUserId(@PathVariable String userId){
+        List<ExpenseResponseDTO> response = expenseService.getExpensesByUserId(userId);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ExpenseResponseDTO>> getAllExpenses(){
+        List<ExpenseResponseDTO> response = expenseService.getAllExpenses();
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 }
